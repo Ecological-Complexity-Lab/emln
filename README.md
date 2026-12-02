@@ -1,4 +1,9 @@
-![](https://img.shields.io/badge/R--CMD--CHK-Passed-green.svg) [![Project Status: Active - The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) ![](https://img.shields.io/badge/version-1.2.0-blue.svg) [![CRAN status](https://www.r-pkg.org/badges/version/emln)](https://CRAN.R-project.org/package=emln) [![](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![](https://img.shields.io/badge/doi-10.1111/2041--210X.14225-orange.svg)](https://doi.org/10.1111/2041-210X.14225)
+![](https://img.shields.io/badge/R--CMD--CHK-Passed-green.svg) 
+[![Project Status: Active - The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) 
+![](https://img.shields.io/badge/version-1.2.0-blue.svg) 
+[![CRAN status](https://www.r-pkg.org/badges/version/emln)](https://CRAN.R-project.org/package=emln) 
+[![](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) 
+[![](https://img.shields.io/badge/doi-10.1111/2041--210X.14225-orange.svg)](https://doi.org/10.1111/2041-210X.14225)
 
 # :wave: About
 

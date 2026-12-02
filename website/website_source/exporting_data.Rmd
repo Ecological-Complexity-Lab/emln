@@ -1,0 +1,80 @@
+---
+title: "Exporting data"
+output:
+  html_document:
+    theme: cerulean
+    code_folding: show
+    toc: true
+    toc_float:
+      collapsed: false
+      number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+An EMLN `multilayer` object can be exported as a structured JSON document or
+as a set of CSV files. These standard formats make it easy to save, share, and
+exchange multilayer network data. Both formats are also accepted by the
+[MiRA online tool](https://mira.ecomplab.com/).
+
+Start with a network object, for example one from the EMLN dataset collection:
+
+```{r network, eval=FALSE}
+library(emln)
+net <- load_emln(17)
+```
+
+## Export to JSON
+
+`multilayer_to_json()` writes one JSON file. Its top-level arrays contain
+physical nodes, layer metadata, the extended edge list, and state nodes.
+
+```{r json, eval=FALSE}
+multilayer_to_json(
+  net,
+  file = "network.json",
+  bipartite = TRUE,
+  setA_type = "bird"
+)
+```
+
+The `bipartite` argument defaults to `FALSE`. Set it to `TRUE` for a bipartite
+network; the nodes table must have exactly two values in its `node_type`,
+`node_group`, or `type` column. `setA_type` is optional and records which of
+those values should be treated as Set A.
+
+To work with the JSON string in R instead of writing a file, omit `file`:
+
+```{r json-string, eval=FALSE}
+json_text <- multilayer_to_json(net)
+```
+
+## Export to CSV
+
+`multilayer_to_csv()` writes three CSV files: edges, layers, and nodes. When
+the network has attributes that vary by node and layer, it writes a fourth
+`state_nodes` file as well.
+
+```{r csv, eval=FALSE}
+multilayer_to_csv(
+  net,
+  dir = "network_csv",
+  prefix = "network",
+  bipartite = TRUE,
+  setA_type = "bird"
+)
+```
+
+The output directory is created if needed. The function returns the paths of
+the files it wrote. The CSV files do not store the network's `directed` flag,
+so keep track of that setting when sharing or importing the data.
+
+## Use the files in MiRA
+
+Open [mira.ecomplab.com](https://mira.ecomplab.com/) and use its import
+controls to load the JSON file or the CSV tables. For CSV, select the edges,
+layers, and nodes files, and include the `state_nodes` file when one was
+created. Set the directedness option to match the network. The export functions
+only create data files; plotting from R is provided separately by `ggmira`.

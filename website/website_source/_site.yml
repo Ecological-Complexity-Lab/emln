@@ -13,8 +13,10 @@ navbar:
       href: data.html
     - text: "Analysis example"
       href: analysis_example.html
-    - text: "Plotting with MiRA"
+    - text: "Plotting with ggmira"
       href: plotting.html
+    - text: "Exporting data"
+      href: exporting_data.html
     - text: "About and feedback"
       href: about.html
 logo:

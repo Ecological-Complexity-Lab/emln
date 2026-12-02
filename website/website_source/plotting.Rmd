@@ -1,9 +1,7 @@
 ---
-title: "Visualizing multilayer networks"
+title: "Plotting with ggmira"
 output:
   html_document:
-    fig_height: 4
-    fig_width: 6
     theme: cerulean
     code_folding: show
     toc: true
@@ -12,108 +10,155 @@ output:
       number_sections: true
 ---
 
-
-```{r klippy, echo=FALSE, include=TRUE}
-# Use this to add a copy-code button
-klippy::klippy(position = c('top', 'right'), color = 'darkred')
-```
-
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = T, message=FALSE, warning=FALSE, cache=FALSE)
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-```{r message=FALSE, warning=FALSE}
+The [`ggmira`](https://github.com/Ecological-Complexity-Lab/ggmira) package
+plots EMLN multilayer networks in [MiRA](https://mira.ecomplab.com/). It works
+with the `multilayer` objects created by `emln`. Open a network with MiRA's
+defaults, or describe a repeatable, customized plot in R code. The same plot
+can be opened interactively or saved as an image file.
+
+## Install
+
+Install `emln` from CRAN, then install `ggmira` from the EMLN r-universe
+repository. Including CRAN in `repos` lets R find dependencies there as well.
+
+```{r install, eval=FALSE}
+install.packages("emln")
+
+install.packages("ggmira", repos = c(
+  "https://ecological-complexity-lab.r-universe.dev/",
+  "https://cloud.r-project.org/"
+))
+```
+
+Load both packages and prepare a network. This example uses network 17 from
+the EMLN dataset collection, a four-layer bird-plant network:
+
+```{r network, eval=FALSE}
 library(emln)
+library(ggmira)
+
+net <- load_emln(17)
 ```
 
-<img src="MiRA_logo.svg" alt="MiRA logo" style="float:right; width:100px; margin-left:20px; margin-right:5px; margin-bottom:10px;" />
+## Plot a network
 
-The `emln` package ships with MiRA, an interactive **Multilayer Network Visualizer** — a browser-based web app for exploring multilayer networks in multiple views. You can launch it directly from R with `plot_multilayer()`, which starts a local server and opens the app in your browser. Alternatively, export your network to JSON or CSV and upload it to the [standalone version of the app](https://mira.ecomplab.com/).
+### Open MiRA in a browser
 
-> **Note:** Feedback and bug reports for MiRA are welcome at the [MiRA GitHub issues page](https://github.com/Ecological-Complexity-Lab/MiRA/issues).
+Create a plot with `mira()`, then print it at the R prompt to open a local
+instance of MiRA in your browser. For this bipartite network, `setA_type`
+selects the bird nodes as Set A. The plot opens in an interactive R session;
+MiRA's drawing libraries require an internet connection.
 
-If you use MiRA in published research, please cite: Nehorai S, Bloch Y and Pilosof S. *Interactively visualizing biological multilayer networks using MiRA.* (forthcoming)
-
-
-# Interactive visualization
-
-`plot_multilayer()` converts the multilayer object to JSON, starts a local HTTP server using `httpuv`, and opens MiRA in your browser. The network data is held in memory — nothing is written to disk. The function returns the server handle, which you use to stop the server when you are done.
-
-**Important:** `bipartite` is not auto-detected; you must set it explicitly. The `directed` argument defaults to `NULL` and is auto-detected from edge symmetry.
-
-Two additional optional arguments are worth knowing:
-
-- `setA_type` — for bipartite networks, specifies which `node_type` value is displayed as Set A (the top row). By ecological convention this is the higher trophic level (e.g. `"pollinator"`, `"parasite"`). If omitted, MiRA falls back to alphabetical ordering.
-- `directed_interlayer` — controls whether interlayer links are directed independently from intralayer links. Useful for temporal multilayer networks where interlayer links represent time progression. If `NULL` (default), it inherits the value of `directed`.
-
-```{r plot_multilayer, eval=FALSE}
-# Load data
-net <- load_emln(65)
-
-# Open MiRA in the browser
-srv <- plot_multilayer(net, bipartite = TRUE, setA_type = "pollinator", browser = 'Chrome')
-
-# When done, stop the local server
-httpuv::stopServer(srv)
+```{r plot-default, eval=FALSE}
+p <- mira(net, bipartite = TRUE, setA_type = "bird")
+p
 ```
 
-The app opens at `http://localhost:8080?autoload=true` (the port increments automatically if 8080 is busy). MiRA provides seven visualization modes:
+![A bipartite network opened with the default ggmira view](ggmira-example-default.png)
 
-- **Network mode** — a 3D stacked-layer canvas. Rotate, pan, drag nodes, zoom, and hover to inspect individual nodes and links.
-- **Map mode** — layers positioned on an interactive world map when latitude and longitude coordinates are present in the layers table.
-- **Grid view** — a small-multiples layout that shows all layers simultaneously as individual panels with a shared colour scheme and selection state; useful for quick visual comparison across many layers.
-- **Layer view** — a meta-graph where each layer is a force-directed bubble with a micro-graph preview; click a bubble to open a side-by-side comparison of any two layers.
-- **Meta-network mode** — aggregates all layers into a single-layer view that highlights cross-layer connectivity patterns.
-- **Dashboard mode** — analytics panels including degree distributions, link weight distributions, a presence/absence matrix across layers, a Jaccard similarity heatmap between layers, and more.
-- **Data mode** — a tabular inspector for nodes, links, and layer attributes; supports filtering, subsetting, and CSV export directly from the browser.
+### Open in RStudio's Viewer
 
-# Export to JSON
+To open the same plot in RStudio's Viewer pane, print it with `viewer = TRUE`.
+Outside RStudio it opens in the browser instead. MiRA works best with room
+for its controls, so enlarge the pane or open it in a new window if needed.
 
-Use `multilayer_to_json()` to save your network as a JSON file compatible with the visualizer's **Import** button. This is useful when you want to share the network, reload it later without re-running R, or upload it to the standalone app.
-
-```{r to_json, eval=FALSE}
-multilayer_to_json(net, file = "net60.json", bipartite = TRUE)
+```{r viewer, eval=FALSE}
+print(p, viewer = TRUE)
 ```
 
-If you omit `file`, the function returns the JSON string — useful for passing it to another function or inspecting the output programmatically.
+### Save to a file
 
-```{r to_json_string, eval=FALSE}
-json_str <- multilayer_to_json(net, bipartite = TRUE)
-cat(substr(json_str, 1, 500))   # preview the first 500 characters
+`mira_save()` exports the plot as PNG, JPG, or PDF. It uses MiRA's own image
+export, so the file shows the rendered view rather than a screenshot of the
+RStudio window. The output folder must already exist. PNG is inferred from the
+file extension; for PDF, use a `.pdf` extension or supply `format`:
+
+```{r save-png, eval=FALSE}
+dir.create("figures", showWarnings = FALSE)
+mira_save(p, "figures/network.png")
+mira_save(p, "figures/network.pdf", resolution = 4)
 ```
 
-The JSON object contains four arrays that the visualizer expects:
+The default export size is 1500 by 900 pixels at resolution 2. Adjust the
+window dimensions and resolution for a smaller screen-sized image or a
+higher-resolution figure. For a clean PNG without the grid background or
+legends:
 
-| Array | Contents |
-|-------|----------|
-| `nodes` | Physical nodes: `node_id`, `node_name`, and any extra node attributes |
-| `layers` | Layer metadata: `layer_id`, `layer_name`, and any extra layer attributes. For bipartite networks a `bipartite: true` flag is added; if `setA_type` is provided it is also written per layer. |
-| `extended` | Extended edge list: `layer_from`, `node_from`, `layer_to`, `node_to`, `weight`, and any extra link attributes |
-| `state_nodes` | State node map: `layer_id`, `node_id`, `layer_name`, `node_name`, plus any extra per-(layer, node) attributes (e.g. abundance, module membership) |
-
-Two top-level flags control edge directionality: `directed` (intralayer) is set automatically from edge symmetry unless overridden; `directed_interlayer` is written only when set explicitly, and defaults to inheriting from `directed`.
-
-# Export to CSV
-
-If you prefer a tabular format, `multilayer_to_csv()` writes three or four CSV files to a directory of your choice, following the schema accepted by the visualizer's CSV importer.
-
-```{r to_csv, eval=FALSE}
-multilayer_to_csv(net, dir = "out/", prefix = "net60", bipartite = TRUE)
+```{r save-transparent, eval=FALSE}
+mira_save(
+  p,
+  "figures/network-transparent.png",
+  resolution = 2,
+  background = "transparent",
+  legends = FALSE
+)
 ```
 
-The files written are:
+Saving requires the optional `chromote` package and an installed Chromium
+browser such as Chrome, Brave, or Edge. Install `chromote` with
+`install.packages("chromote")` if needed. MiRA loads drawing libraries and map
+tiles from the web, so opening and exporting plots requires an internet
+connection. The data view is a table and cannot be saved as an image.
 
-| File | Contents |
-|------|----------|
-| `net60_edges.csv` | Extended edge list: `layer_from`, `node_from`, `layer_to`, `node_to`, `weight`, plus any extra link attributes |
-| `net60_layers.csv` | Layer metadata: `layer_id`, `layer_name`, plus any extra layer attributes (and `bipartite` and `setA_type` columns for bipartite networks) |
-| `net60_nodes.csv` | Physical node attributes: `node_name`, `node_type`, plus any extras that are constant across layers |
-| `net60_state_nodes.csv` | Per-(layer, node) attributes such as abundance or module membership — **written only when such attributes exist** in the multilayer object |
+## Plot structure
 
-The `directed` flag is not stored in the CSV files. You specify it in the visualizer's CSV import dialog at load time.
+For a quick interactive view, `plot_mira()` opens MiRA with its default
+settings directly:
 
-To import the CSV files, open the visualizer, click **Import CSV**, select your three (or four) files, and confirm the `directed` setting.
+```{r plot-mira, eval=FALSE}
+plot_mira(net, bipartite = TRUE, setA_type = "bird")
+```
 
-# Using the standalone visualizer
+To customize a plot in R, start with `mira()` and add components with `+`,
+much like a ggplot. Each component controls part of the view; settings you
+omit keep MiRA's defaults. For example, choose a reproducible bipartite
+layout, map node color and size to attributes, color links, and show legends:
 
-The visualizer is also available as a standalone web app at [https://mira.ecomplab.com/](https://mira.ecomplab.com/) — no R session required. Export your network to JSON or CSV from R, then upload it there to share or explore it in any browser.
+```{r customize, eval=FALSE}
+p <- mira(net, bipartite = TRUE, setA_type = "bird") +
+  mira_layout("bipartite", seed = 42, nested = TRUE) +
+  mira_node(color_by = "verification_level",
+            color_values = c(genus = "#d95f02", species = "#1b9e77"),
+            size_by = "intra_degree_sum", size = 8,
+            shape = c(bird = "square", plant = "circle")) +
+  mira_intralayer(color_by = "type", min_weight = 0.01) +
+  mira_layer(color_by = "layer_name", labels = TRUE) +
+  mira_legends(show = c("node_color", "intralayer_color"))
+p
+```
+
+![A customized multilayer network plot made with ggmira](ggmira-example-custom.png)
+
+### From MiRA back to R
+
+You do not have to work out every setting in code. Open a plot with `mira()`
+or `plot_mira()`, adjust the view interactively, then click MiRA's **R** button
+next to **Save Session**. It shows the `mira()` code for the current view,
+ready to copy into your script and reuse. Settings that cannot be reproduced
+in R are listed as comments. This is a quick way to explore a network and
+capture the resulting view as code.
+
+## A taste of MiRA modes
+
+MiRA offers different views of the same network. Add a `mira_mode_*()`
+component to choose the starting view. For example, grid mode places the
+layers side by side and keeps the applicable plot settings:
+
+```{r grid-view, eval=FALSE}
+p + mira_mode_grid(columns = 2)
+```
+
+![A four-layer network in ggmira grid view](ggmira-example-grid.png)
+
+Other modes include `mira_mode_map()` for geographic layers,
+`mira_mode_layer()` for a layer-level view, `mira_mode_meta()` for an
+aggregated network, and `mira_mode_dashboard()` and `mira_mode_data()` for
+summaries and tables. Map mode requires latitude and longitude in the layer
+table. Only one mode is active at a time; it can also be changed in MiRA.
+
+See the [ggmira reference manual](https://ggmira.ecomplab.com/) for more
+information on modes, components, and options.
