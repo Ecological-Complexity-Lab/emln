@@ -397,7 +397,8 @@ create an object of class <code>monolayer</code>. See help
 <h1>Unipartite</h1>
 <p>We start with a toy example. We generate a 3x3 matrix with random
 weighted interactions.</p>
-<pre class="r"><code>n &lt;- 3
+<pre class="r"><code>set.seed(101)
+n &lt;- 3
 adjacency_matrix &lt;- matrix(round(runif(n*n,1,5),0), ncol = n, dimnames = list(paste0(&quot;A&quot;, 1:n), paste0(&quot;A&quot;, 1:n)))
 
 # Convert a matrix to a monolayer object
@@ -418,34 +419,35 @@ matrix_to_list_unipartite(adjacency_matrix, directed = TRUE)</code></pre>
 ## 
 ## $mat
 ##    A1 A2 A3
-## A1  2  3  5
-## A2  2  3  3
-## A3  1  3  5
+## A1  2  4  3
+## A2  1  2  2
+## A3  4  2  3
 ## 
 ## $edge_list
 ## # A tibble: 9 × 3
 ##   from  to    weight
 ##   &lt;chr&gt; &lt;chr&gt;  &lt;dbl&gt;
 ## 1 A1    A1         2
-## 2 A1    A2         2
-## 3 A1    A3         1
-## 4 A2    A1         3
-## 5 A2    A2         3
-## 6 A2    A3         3
-## 7 A3    A1         5
-## 8 A3    A2         3
-## 9 A3    A3         5
+## 2 A1    A2         1
+## 3 A1    A3         4
+## 4 A2    A1         4
+## 5 A2    A2         2
+## 6 A2    A3         2
+## 7 A3    A1         3
+## 8 A3    A2         2
+## 9 A3    A3         3
 ## 
 ## $igraph_object
-## IGRAPH 0017742 DNW- 3 9 -- 
+## IGRAPH a1aee3b DNW- 3 9 -- 
 ## + attr: name (v/c), weight (e/n)
-## + edges from 0017742 (vertex names):
+## + edges from a1aee3b (vertex names):
 ## [1] A1-&gt;A1 A1-&gt;A2 A1-&gt;A3 A2-&gt;A1 A2-&gt;A2 A2-&gt;A3 A3-&gt;A1 A3-&gt;A2 A3-&gt;A3
 ## 
 ## attr(,&quot;class&quot;)
 ## [1] &quot;monolayer&quot;</code></pre>
 <p>Now let’s see a toy example for converting a link list.</p>
-<pre class="r"><code># Generate a data frame with random links
+<pre class="r"><code>set.seed(102)
+# Generate a data frame with random links
 link_list_unipartite &lt;- data.frame(from=c(&quot;A1&quot;, &quot;A1&quot;, &quot;A1&quot;, &quot;A2&quot;, &quot;A2&quot;, &quot;A2&quot;, &quot;A3&quot;, &quot;A3&quot;,&quot;A3&quot;), to=c(&quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;, &quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;, &quot;A1&quot;, &quot;A2&quot;,&quot;A3&quot;), weight=round(runif(n*n,1,5),0))
 
 list_to_matrix(link_list_unipartite, directed = TRUE, bipartite = FALSE)</code></pre>
@@ -465,26 +467,26 @@ list_to_matrix(link_list_unipartite, directed = TRUE, bipartite = FALSE)</code><
 ## 
 ## $mat
 ##    A1 A2 A3
-## A1  5  1  4
-## A2  5  2  3
-## A3  3  3  3
+## A1  3  3  5
+## A2  3  1  2
+## A3  4  3  5
 ## 
 ## $edge_list
 ##   from to weight
-## 1   A1 A1      5
-## 2   A1 A2      5
-## 3   A1 A3      3
-## 4   A2 A1      1
-## 5   A2 A2      2
+## 1   A1 A1      3
+## 2   A1 A2      3
+## 3   A1 A3      4
+## 4   A2 A1      3
+## 5   A2 A2      1
 ## 6   A2 A3      3
-## 7   A3 A1      4
-## 8   A3 A2      3
-## 9   A3 A3      3
+## 7   A3 A1      5
+## 8   A3 A2      2
+## 9   A3 A3      5
 ## 
 ## $igraph_object
-## IGRAPH c0a4947 DNW- 3 9 -- 
+## IGRAPH 262ab1c DNW- 3 9 -- 
 ## + attr: name (v/c), weight (e/n)
-## + edges from c0a4947 (vertex names):
+## + edges from 262ab1c (vertex names):
 ## [1] A1-&gt;A1 A1-&gt;A2 A1-&gt;A3 A2-&gt;A1 A2-&gt;A2 A2-&gt;A3 A3-&gt;A1 A3-&gt;A2 A3-&gt;A3
 ## 
 ## attr(,&quot;class&quot;)
@@ -546,6 +548,7 @@ with dimensions P X A. Bipartite networks have two sets of nodes with no
 overlap between the sets.</p>
 <pre class="r"><code># Case &quot;Bipartite networks&quot;
 # 
+set.seed(103)
 P &lt;- 4 # 4 rows
 A &lt;- 3 # 3 columns
 incidence_matrix &lt;- matrix(round(runif(P*A,1,5),0), ncol = A, dimnames = list(paste0(&quot;P&quot;, 1:P), paste0(&quot;A&quot;, 1:A)))
@@ -555,18 +558,18 @@ matrix_to_list_bipartite(incidence_matrix, group_names = c(&#39;A_set&#39;, &#39
 <pre><code>## # A tibble: 12 × 3
 ##    from  to    weight
 ##    &lt;chr&gt; &lt;chr&gt;  &lt;dbl&gt;
-##  1 A1    P1         4
-##  2 A1    P2         2
-##  3 A1    P3         2
-##  4 A1    P4         4
-##  5 A2    P1         3
-##  6 A2    P2         3
-##  7 A2    P3         5
-##  8 A2    P4         4
-##  9 A3    P1         4
-## 10 A3    P2         4
+##  1 A1    P1         2
+##  2 A1    P2         1
+##  3 A1    P3         3
+##  4 A1    P4         3
+##  5 A2    P1         1
+##  6 A2    P2         1
+##  7 A2    P3         3
+##  8 A2    P4         2
+##  9 A3    P1         1
+## 10 A3    P2         2
 ## 11 A3    P3         3
-## 12 A3    P4         1</code></pre>
+## 12 A3    P4         2</code></pre>
 <p>To demonstrate real data we use the incidence matrix olesen2002flores
 included in the bipartite package.</p>
 <pre class="r"><code># create a monolayer object from a bipartite matrix
@@ -609,9 +612,9 @@ monolayer_bipartite$edge_list</code></pre>
 ## # ℹ 20 more rows</code></pre>
 <pre class="r"><code># An igraph object is also created
 monolayer_bipartite$igraph_object</code></pre>
-<pre><code>## IGRAPH 75b43b7 UNWB 22 30 -- 
+<pre><code>## IGRAPH a90952a UNWB 22 30 -- 
 ## + attr: type (v/l), name (v/c), weight (e/n)
-## + edges from 75b43b7 (vertex names):
+## + edges from a90952a (vertex names):
 ##  [1] Halictus.sp.    --Azorina:vidalii       Halictus.sp.    --Solidago:sempervivens Halictus.sp.    --Daucus:carota        
 ##  [4] Halictus.sp.    --Silene:vulgaris       Halictus.sp.    --Chamomilla:suaveolens Halictus.sp.    --Reseda:luteola       
 ##  [7] Sepsis.thoracica--Azorina:vidalii       Sepsis.thoracica--Crithmum:maritimum    Sepsis.thoracica--Beta:vulgaris        

@@ -38,6 +38,7 @@ We provide examples with simulated toy networks and with real data to create an 
 We start with a toy example. We generate a 3x3 matrix with random weighted interactions.
 
 ```{r monolayer_uni_1}
+set.seed(101)
 n <- 3
 adjacency_matrix <- matrix(round(runif(n*n,1,5),0), ncol = n, dimnames = list(paste0("A", 1:n), paste0("A", 1:n)))
 
@@ -48,6 +49,7 @@ matrix_to_list_unipartite(adjacency_matrix, directed = TRUE)
 Now let's see a toy example for converting a link list.
 
 ```{r monolayer_uni_2}
+set.seed(102)
 # Generate a data frame with random links
 link_list_unipartite <- data.frame(from=c("A1", "A1", "A1", "A2", "A2", "A2", "A3", "A3","A3"), to=c("A1", "A2", "A3", "A1", "A2", "A3", "A1", "A2","A3"), weight=round(runif(n*n,1,5),0))
 
@@ -94,6 +96,7 @@ We start with a toy example. We generate a random incidence matrix with dimensio
 ```{r monolayer_bip_1}
 # Case "Bipartite networks"
 # 
+set.seed(103)
 P <- 4 # 4 rows
 A <- 3 # 3 columns
 incidence_matrix <- matrix(round(runif(P*A,1,5),0), ncol = A, dimnames = list(paste0("P", 1:P), paste0("A", 1:A)))

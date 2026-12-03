@@ -15,15 +15,15 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
 The [`ggmira`](https://github.com/Ecological-Complexity-Lab/ggmira) package
-plots EMLN multilayer networks in [MiRA](https://mira.ecomplab.com/). It works
-with the `multilayer` objects created by `emln`. Open a network with MiRA's
-defaults, or describe a repeatable, customized plot in R code. The same plot
-can be opened interactively or saved as an image file.
+plots EMLN multilayer networks in a local version of [MiRA](https://mira.ecomplab.com/). It works
+with the `multilayer` objects created by `emln`. 
+Open a MiRA instance with your network via code, or describe a repeatable, customized plot in R code. The same plot can be opened interactively or saved as an image file.
 
 ## Install
 
-Install `emln` from CRAN, then install `ggmira` from the EMLN r-universe
-repository. Including CRAN in `repos` lets R find dependencies there as well.
+Install `emln` from CRAN, then install `ggmira` from the Ecological-Complexity-Lab's r-universe
+repository. 
+Including CRAN in `repos` lets R find dependencies there as well.
 
 ```{r install, eval=FALSE}
 install.packages("emln")
