@@ -1,10 +1,12 @@
 # *News*
 
-# emln 1.?.? (2026-??-??)
+# emln 1.3.0 (2026-12-03)
 
 ## Changes
 * Update package License.
 * Remove MiRA inst, as it was moved to ggmira package, to be better managed.
+* Remove `plot_multilayer()` but leave in `multilayer_to_json()` and `multilayer_to_csv()` for easy data export.
+* Update visualization instruction in package site.
 
 # emln 1.2.0 (2026-05-13)
 

@@ -1,8 +1,8 @@
 Package: emln
 Type: Package
 Title: Organize, Handle, and Explore Ecological Multilayer Networks
-Version: 1.2.0
-Date: 2026-05-13
+Version: 1.3.0
+Date: 2026-12-03
 Authors@R: c(
     person("Noa", "Frydman", role = "aut"),
     person("Shai", "Pilosof", role = c("aut", "fnd"), email = "pilos@bgu.ac.il"),
