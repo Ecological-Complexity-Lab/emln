@@ -14,7 +14,7 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-The [`ggmira`](https://github.com/Ecological-Complexity-Lab/ggmira) package
+The [`ggmira`](https://ggmira.ecomplab.com/) package
 plots EMLN multilayer networks in a local version of [MiRA](https://mira.ecomplab.com/). It works
 with the `multilayer` objects created by `emln`. 
 Open a MiRA instance with your network via code, or describe a repeatable, customized plot in R code. The same plot can be opened interactively or saved as an image file.
