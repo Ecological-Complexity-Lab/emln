@@ -4,6 +4,7 @@
 
 ## Changes
 * change bipartite usage in example code, to work with latest bipatite package (v3.0.0) which uses a new class name.
+* fix issue #8: fix the incorrect layers coordination in dataset no.69
 
 # emln 1.3.0 (2026-12-03)
 
