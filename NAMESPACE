@@ -18,19 +18,25 @@ import(tibble)
 import(tidyr)
 importFrom(Matrix,Matrix)
 importFrom(hablar,retype)
-importFrom(igraph,V)
-importFrom(igraph,as_adjacency_matrix)
-importFrom(igraph,as_biadjacency_matrix)
-importFrom(igraph,degree)
-importFrom(igraph,delete_vertex_attr)
-importFrom(igraph,graph.incidence)
-importFrom(igraph,graph_from_adjacency_matrix)
-importFrom(igraph,graph_from_biadjacency_matrix)
-importFrom(igraph,graph_from_data_frame)
-importFrom(igraph,is_directed)
-importFrom(magrittr,"%<>%")
-importFrom(magrittr,"%>%")
+importFrom(igraph,
+  V,
+  as_adjacency_matrix,
+  as_biadjacency_matrix,
+  degree,
+  delete_vertex_attr,
+  graph.incidence,
+  graph_from_adjacency_matrix,
+  graph_from_biadjacency_matrix,
+  graph_from_data_frame,
+  is_directed
+)
+importFrom(magrittr,
+  "%<>%",
+  "%>%"
+)
 importFrom(purrr,compact)
 importFrom(rlang,.data)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_to_title)
+importFrom(stringr,
+  str_detect,
+  str_to_title
+)

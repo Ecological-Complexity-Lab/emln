@@ -15,7 +15,7 @@
 #'
 #' # See examples in: https://emln.ecomplab.com/monolayer.html#Bipartite
 #'
-#' matrix_to_list_bipartite(bipartite::memmott1999, group_names = c('Animals', 'Plants'))
+#' matrix_to_list_bipartite(as.matrix(bipartite::memmott1999), group_names = c('Animals', 'Plants'))
 #'
 #' @export
 #' @import dplyr

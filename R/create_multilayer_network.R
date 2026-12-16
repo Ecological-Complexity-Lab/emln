@@ -264,7 +264,8 @@ create_multilayer_network <- function(list_of_layers, bipartite, directed, inter
 #
 # matrix1 <- as.matrix(create_multilayer_network(list(x,y), bipartite = TRUE, directed = TRUE,
 #                                                get_sam = TRUE))
-# matrix2 <- as.matrix(create_multilayer_network(list(bipartite::olesen2002aigrettes,bipartite::olesen2002flores),
+# matrix2 <- as.matrix(create_multilayer_network(list(as.matrix(bipartite::olesen2002aigrettes),
+#                                                     as.matrix(bipartite::olesen2002flores)),
 #                                                get_sam = TRUE, bipartite = TRUE, directed = FALSE, interlayer_links = data.frame(node_from = 'Protaetia.aurichalcea', layer_from = 1, node_to = 'Reseda:luteola', layer_to = 2, weight = 234)))
 #
 #

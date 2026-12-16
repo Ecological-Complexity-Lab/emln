@@ -23,7 +23,7 @@
 #' library(igraph)
 #'
 #' # A bipartite network from package bipartte
-#' x <- create_monolayer_network(bipartite::memmott1999, bipartite = TRUE,
+#' x <- create_monolayer_network(as.matrix(bipartite::memmott1999), bipartite = TRUE,
 #' directed = FALSE, group_names = c('Animals','Plants'))
 #'
 #' # A bipartite network as an igraph object
