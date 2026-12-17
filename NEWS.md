@@ -1,6 +1,6 @@
 # *News*
 
-# emln 1.3.1 (2026-12-??)
+# emln 1.3.1 (2026-12-17)
 
 ## Changes
 * change bipartite usage in example code, to work with latest bipatite package (v3.0.0) which uses a new class name.
